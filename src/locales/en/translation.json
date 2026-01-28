@@ -1,0 +1,42 @@
+{
+  "common": {
+    "back": "Back",
+    "add": "Add",
+    "delete": "Delete",
+    "save": "Save",
+    "saved": "Saved",
+    "create": "Create",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "createdAt": "Created:"
+  },
+  "todoList": {
+    "title": "TODO List",
+    "incompleteCount": "{{count}} incomplete tasks",
+    "empty": "No TODOs",
+    "emptyHint": "Create a new task with the \"Add\" button"
+  },
+  "editPage": {
+    "newTodo": "New TODO",
+    "editTodo": "Edit TODO",
+    "completed": "Completed",
+    "incomplete": "Incomplete",
+    "titlePlaceholder": "Enter task title...",
+    "notFound": "TODO not found",
+    "backToList": "Back to list"
+  },
+  "editor": {
+    "detailLabel": "Details (Markdown)",
+    "placeholder": "# Heading\n\nEnter text...\n\n- List item\n- List item\n\nYou can use **bold** and *italic*",
+    "previewLabel": "Preview",
+    "previewEmpty": "Preview will appear here"
+  },
+  "dialog": {
+    "deleteTitle": "Confirm Deletion",
+    "deleteMessage": "Delete this TODO? This action cannot be undone.",
+    "unsavedTitle": "Unsaved Changes",
+    "unsavedMessageNew": "Your input will be discarded. Go back?",
+    "unsavedMessageEdit": "You have unsaved changes. Go back without saving?",
+    "discardAndBack": "Discard and go back"
+  }
+}

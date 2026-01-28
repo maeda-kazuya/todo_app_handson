@@ -1,0 +1,42 @@
+{
+  "common": {
+    "back": "戻る",
+    "add": "追加",
+    "delete": "削除",
+    "save": "保存",
+    "saved": "保存済み",
+    "create": "作成",
+    "confirm": "確認",
+    "cancel": "キャンセル",
+    "createdAt": "作成:"
+  },
+  "todoList": {
+    "title": "TODO List",
+    "incompleteCount": "{{count}} 件の未完了タスク",
+    "empty": "TODOがありません",
+    "emptyHint": "「追加」ボタンから新しいタスクを作成"
+  },
+  "editPage": {
+    "newTodo": "新しいTODO",
+    "editTodo": "TODOを編集",
+    "completed": "完了済み",
+    "incomplete": "未完了",
+    "titlePlaceholder": "タスクのタイトルを入力...",
+    "notFound": "TODOが見つかりません",
+    "backToList": "一覧に戻る"
+  },
+  "editor": {
+    "detailLabel": "詳細（Markdown）",
+    "placeholder": "# 見出し\n\n本文を入力...\n\n- リスト項目\n- リスト項目\n\n**太字** や *斜体* も使えます",
+    "previewLabel": "プレビュー",
+    "previewEmpty": "プレビューがここに表示されます"
+  },
+  "dialog": {
+    "deleteTitle": "削除の確認",
+    "deleteMessage": "このTODOを削除しますか？この操作は取り消せません。",
+    "unsavedTitle": "未保存の変更",
+    "unsavedMessageNew": "入力内容が破棄されます。戻りますか？",
+    "unsavedMessageEdit": "未保存の変更があります。保存せずに戻りますか？",
+    "discardAndBack": "破棄して戻る"
+  }
+}
