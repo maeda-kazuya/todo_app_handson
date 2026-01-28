@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import type { ReactNode } from 'react'
 import type { Todo } from '../../types/todo'
+import { LanguageSwitcher } from '../common/LanguageSwitcher'
 
 interface TodoListViewProps {
   todos: Todo[]
@@ -19,6 +20,11 @@ export function TodoListView({
 
   return (
     <div className="max-w-2xl mx-auto px-6 py-12">
+      {/* Language Switcher */}
+      <div className="flex justify-end mb-4">
+        <LanguageSwitcher />
+      </div>
+
       {/* Header */}
       <header className="mb-10">
         <div className="flex justify-between items-end">

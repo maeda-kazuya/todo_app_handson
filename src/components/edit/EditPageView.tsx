@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import type { Todo } from '../../types/todo'
 import { MarkdownEditor } from './MarkdownEditor'
 import { ConfirmDialogContainer } from '../../containers/ConfirmDialogContainer'
+import { LanguageSwitcher } from '../common/LanguageSwitcher'
 
 interface EditPageViewProps {
   isNewMode: boolean
@@ -67,6 +68,9 @@ export function EditPageView({
         </div>
 
         <div className="flex items-center gap-3">
+          {/* Language Switcher */}
+          <LanguageSwitcher />
+
           {/* Complete toggle - 編集モードのみ */}
           {!isNewMode && todo && (
             <label className="flex items-center gap-2 px-4 py-2 bg-white border border-paper-dark rounded-xl cursor-pointer hover:border-accent/30 transition-all">
