@@ -1,4 +1,5 @@
 import { useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useParams, useNavigate } from 'react-router-dom'
 import type { Todo } from '../types/todo'
 import { EditPageView } from '../components/edit/EditPageView'
@@ -20,6 +21,7 @@ export function EditPageContainer({
   onDelete,
   onToggleComplete,
 }: EditPageContainerProps) {
+  const { t } = useTranslation()
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const isNewMode = !id
@@ -85,7 +87,7 @@ export function EditPageContainer({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <p className="text-ink-muted font-medium mb-4">TODOが見つかりません</p>
+          <p className="text-ink-muted font-medium mb-4">{t('editPage.notFound')}</p>
           <button
             onClick={() => navigate('/')}
             className="inline-flex items-center gap-2 px-5 py-2.5 text-accent hover:text-accent-light transition-colors"
@@ -93,7 +95,7 @@ export function EditPageContainer({
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-            一覧に戻る
+            {t('editPage.backToList')}
           </button>
         </div>
       </div>
