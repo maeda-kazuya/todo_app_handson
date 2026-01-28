@@ -45,7 +45,9 @@ export function EditPageView({
   onConfirmDiscard,
   onCancelDiscard,
 }: EditPageViewProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+
+  const dateLocale = i18n.language === 'en' ? 'en-US' : 'ja-JP'
 
   return (
     <div className="h-screen flex flex-col">
@@ -131,7 +133,7 @@ export function EditPageView({
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            作成: {new Date(todo.createdAt).toLocaleString('ja-JP', {
+{t('common.createdAt')} {new Date(todo.createdAt).toLocaleString(dateLocale, {
               year: 'numeric',
               month: 'long',
               day: 'numeric',
