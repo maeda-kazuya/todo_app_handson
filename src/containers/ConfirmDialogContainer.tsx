@@ -1,4 +1,5 @@
 import { useRef, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ConfirmDialogView } from '../components/common/ConfirmDialogView'
 import { useEscapeKey } from '../hooks/useEscapeKey'
 
@@ -17,12 +18,13 @@ export function ConfirmDialogContainer({
   isOpen,
   title,
   message,
-  confirmLabel = '確認',
-  cancelLabel = 'キャンセル',
+  confirmLabel,
+  cancelLabel,
   variant = 'default',
   onConfirm,
   onCancel,
 }: ConfirmDialogContainerProps) {
+  const { t } = useTranslation()
   const backdropRef = useRef<HTMLDivElement>(null)
 
   useEscapeKey(onCancel, isOpen)
@@ -38,8 +40,8 @@ export function ConfirmDialogContainer({
       isOpen={isOpen}
       title={title}
       message={message}
-      confirmLabel={confirmLabel}
-      cancelLabel={cancelLabel}
+      confirmLabel={confirmLabel ?? t('common.confirm')}
+      cancelLabel={cancelLabel ?? t('common.cancel')}
       variant={variant}
       onConfirm={onConfirm}
       onCancel={onCancel}
