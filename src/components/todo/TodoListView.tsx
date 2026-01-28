@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { ReactNode } from 'react'
 import type { Todo } from '../../types/todo'
 
@@ -14,6 +15,8 @@ export function TodoListView({
   onAddClick,
   renderTodoItem,
 }: TodoListViewProps) {
+  const { t } = useTranslation()
+
   return (
     <div className="max-w-2xl mx-auto px-6 py-12">
       {/* Header */}
@@ -21,10 +24,10 @@ export function TodoListView({
         <div className="flex justify-between items-end">
           <div>
             <h1 className="font-sans text-3xl font-semibold text-ink tracking-tight">
-              TODO List
+              {t('todoList.title')}
             </h1>
             <p className="text-ink-muted text-sm mt-1">
-              {incompleteCount} 件の未完了タスク
+              {t('todoList.incompleteCount', { count: incompleteCount })}
             </p>
           </div>
           <button
@@ -34,7 +37,7 @@ export function TodoListView({
             <svg className="w-4 h-4 transition-transform group-hover:rotate-90 duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
             </svg>
-            <span className="font-medium">追加</span>
+            <span className="font-medium">{t('common.add')}</span>
           </button>
         </div>
         <div className="mt-6 h-px bg-gradient-to-r from-paper-dark via-ink-muted/20 to-paper-dark" />
@@ -48,8 +51,8 @@ export function TodoListView({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
             </svg>
           </div>
-          <p className="text-ink-muted font-medium">TODOがありません</p>
-          <p className="text-ink-muted/70 text-sm mt-1">「追加」ボタンから新しいタスクを作成</p>
+          <p className="text-ink-muted font-medium">{t('todoList.empty')}</p>
+          <p className="text-ink-muted/70 text-sm mt-1">{t('todoList.emptyHint')}</p>
         </div>
       ) : (
         <ul className="space-y-3">
