@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { Todo } from '../../types/todo'
 import { MarkdownEditor } from './MarkdownEditor'
 import { ConfirmDialogContainer } from '../../containers/ConfirmDialogContainer'
@@ -43,6 +44,8 @@ export function EditPageView({
   onConfirmDiscard,
   onCancelDiscard,
 }: EditPageViewProps) {
+  const { t } = useTranslation()
+
   return (
     <div className="h-screen flex flex-col">
       {/* Header */}
@@ -55,11 +58,11 @@ export function EditPageView({
             <svg className="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-            <span className="font-medium">戻る</span>
+            <span className="font-medium">{t('common.back')}</span>
           </button>
           <div className="h-6 w-px bg-paper-dark" />
           <h1 className="font-sans text-xl font-semibold text-ink">
-            {isNewMode ? '新しいTODO' : 'TODOを編集'}
+            {isNewMode ? t('editPage.newTodo') : t('editPage.editTodo')}
           </h1>
         </div>
 
@@ -73,7 +76,7 @@ export function EditPageView({
                 onChange={onToggleComplete}
               />
               <span className={`text-sm font-medium ${todo.completed ? 'text-success' : 'text-ink-light'}`}>
-                {todo.completed ? '完了済み' : '未完了'}
+                {todo.completed ? t('editPage.completed') : t('editPage.incomplete')}
               </span>
             </label>
           )}
@@ -84,7 +87,7 @@ export function EditPageView({
               onClick={onDelete}
               className="px-4 py-2.5 text-danger hover:bg-danger-light/30 rounded-xl transition-colors"
             >
-              削除
+              {t('common.delete')}
             </button>
           )}
 
@@ -94,7 +97,7 @@ export function EditPageView({
             disabled={!canSave}
             className="px-5 py-2.5 text-white bg-accent hover:bg-accent-light disabled:bg-ink-muted disabled:cursor-not-allowed rounded-xl transition-all shadow-sm hover:shadow-md disabled:shadow-none"
           >
-            {isNewMode ? '作成' : hasChanges ? '保存' : '保存済み'}
+            {isNewMode ? t('common.create') : hasChanges ? t('common.save') : t('common.saved')}
           </button>
         </div>
       </header>
@@ -109,7 +112,7 @@ export function EditPageView({
             onChange={e => onTitleChange(e.target.value)}
             autoFocus={isNewMode}
             className="w-full px-4 py-3 bg-white border border-paper-dark rounded-xl text-xl font-medium text-ink placeholder-ink-muted/50 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all"
-            placeholder="タスクのタイトルを入力..."
+            placeholder={t('editPage.titlePlaceholder')}
           />
         </div>
 
@@ -138,9 +141,9 @@ export function EditPageView({
       {/* Dialogs */}
       <ConfirmDialogContainer
         isOpen={showDeleteConfirm}
-        title="削除の確認"
-        message="このTODOを削除しますか？この操作は取り消せません。"
-        confirmLabel="削除"
+        title={t('dialog.deleteTitle')}
+        message={t('dialog.deleteMessage')}
+        confirmLabel={t('common.delete')}
         variant="danger"
         onConfirm={onConfirmDelete}
         onCancel={onCancelDelete}
@@ -148,9 +151,9 @@ export function EditPageView({
 
       <ConfirmDialogContainer
         isOpen={showUnsavedConfirm}
-        title="未保存の変更"
-        message={isNewMode ? "入力内容が破棄されます。戻りますか？" : "未保存の変更があります。保存せずに戻りますか？"}
-        confirmLabel="破棄して戻る"
+        title={t('dialog.unsavedTitle')}
+        message={isNewMode ? t('dialog.unsavedMessageNew') : t('dialog.unsavedMessageEdit')}
+        confirmLabel={t('dialog.discardAndBack')}
         variant="warning"
         onConfirm={onConfirmDiscard}
         onCancel={onCancelDiscard}
